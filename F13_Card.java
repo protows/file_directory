@@ -48,6 +48,7 @@ public class F13_Card {
             String filename = String.format("player%s.txt", i + 1);
             List<String> subList = words.subList(startind, endind);
             writeListToFile(subList, filename);
+            startind= endind;
         }
         System.out.println("Карточки готовы!");
     }
