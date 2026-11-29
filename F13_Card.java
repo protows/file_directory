@@ -38,10 +38,15 @@ public class F13_Card {
         // воспользуйтесь статическим методом Collections.shuffle(List<?> list),    
         // чтобы поменять порядок слов случайным образом
         Collections.shuffle(words);
-        int wordsNumber = words.size() / playersNumber;
+        int totalWords = words.size();
+        int baseCount = words.size() / playersNumber;
+        int remainder = totalWords % playersNumber;
+        int startind = 0;
         for (int i = 0; i < playersNumber; i++) {
+            int countPlayer = baseCount + (i<remainder?1:0);
+            int endind= startind + countPlayer;
             String filename = String.format("player%s.txt", i + 1);
-            List<String> subList = words.subList(i * wordsNumber, (i + 1) * wordsNumber);
+            List<String> subList = words.subList(startind, endind);
             writeListToFile(subList, filename);
         }
         System.out.println("Карточки готовы!");
