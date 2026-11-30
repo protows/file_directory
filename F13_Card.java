@@ -77,7 +77,7 @@ public class F13_Card {
         return words2;
     }
 
-    private static void writeListToFile(List<String> list, String filename) throws IOException{
+    private static void writeListToFile(List<String> list, String filename){
         // добавьте запись слов в файл с помощью FileWriter
         // в случае ошибки выведите сообщение: "Произошла ошибка во время записи файла."
          final String HOME = System.getProperty("user.home");
