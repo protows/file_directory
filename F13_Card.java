@@ -61,7 +61,7 @@ public class F13_Card {
         System.out.println("Карточки готовы!");
     }
 
-    private static List<String> readWordsFromFile(String filename2) throws IOException {
+    private static List<String> readWordsFromFile(String filename2) {
         // добавьте построчное чтение из файла с помощью BufferedReader
         // в случае ошибки выведите сообщение: "Произошла ошибка во время чтения файла."
       List<String> words2 = new ArrayList<>();
