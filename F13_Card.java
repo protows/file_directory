@@ -88,7 +88,7 @@ public class F13_Card {
          final String HOME = System.getProperty("user.home");
          String separatorSlash = FileSystems.getDefault().getSeparator();
         String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash + filename;
-        try( Writer fileWriter= new FileWriter(addPath)){
+        try( Writer fileWriter= new FileWriter(addPath, StandardCharsets.UTF_8)){
              for(String word: list){
                  fileWriter.write(word + System.lineSeparator());
              }
