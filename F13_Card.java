@@ -33,8 +33,16 @@ public class F13_Card {
             return;
         }
         String fileName = "words.txt";
-        List<String> words = readWordsFromFile(fileName);
+        //List<String> words = readWordsFromFile(fileName);
+       List<String> words;
+        try {
+           words = readWordsFromFile(fileName);
+        } catch (MyException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
+        
         // Если слов меньше, чем участников, то выведите сообщение:
         // "Недостаточно слов в файле. Добавьте слова и обновите файл."
         // и завершите выполнение программы
