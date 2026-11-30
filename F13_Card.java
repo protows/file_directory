@@ -70,7 +70,7 @@ public class F13_Card {
         // добавьте построчное чтение из файла с помощью BufferedReader
         // в случае ошибки выведите сообщение: "Произошла ошибка во время чтения файла."
       List<String> words2 = new ArrayList<>();
-        try( FileReader reader = new FileReader(readFileSimple(filename2));
+        try( FileReader reader = new FileReader(readFileSimple(filename2), StandardCharsets.UTF_8);
         BufferedReader br = new BufferedReader(reader)){
             String data; 
             while ((data = br.readLine()) !=null){
