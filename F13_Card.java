@@ -24,14 +24,11 @@ public class F13_Card {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Введите количество участников: ");
         int playersNumber = scanner.nextInt();
-        try {
+       
         if (playersNumber <= 0) {
             throw new IllegalArgumentException("Количество участников должно быть больше нуля");
         }
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return;
-        }
+        
         String fileName = "words.txt";
         //List<String> words = readWordsFromFile(fileName);
        List<String> words;
