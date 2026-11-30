@@ -104,9 +104,10 @@ public class F13_Card {
     
     public static String readFileSimple(String fileName){
         final String HOME = System.getProperty("user.home");
-        String separatorSlash = FileSystems.getDefault().getSeparator();
-        String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash +  fileName;
-        return addPath;
+         Path addPath2 = Paths.get(System.getProperty("user.home"), "Videos", "testFolder", "fileRead", fileName);
+
+       // String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash +  fileName;
+        return addPath2.toString();
     }
 }
 class MyException extends Exception { 
