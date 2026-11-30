@@ -88,7 +88,7 @@ public class F13_Card {
         // добавьте запись слов в файл с помощью FileWriter
         // в случае ошибки выведите сообщение: "Произошла ошибка во время записи файла."
          final String HOME = System.getProperty("user.home");
-         String separatorSlash = FileSystems.getDefault().getSeparator();
+         //String separatorSlash = FileSystems.getDefault().getSeparator();
          
         Path addPath = Paths.get(System.getProperty("user.home"), "Videos", "testFolder", "fileRead", filename);
 
