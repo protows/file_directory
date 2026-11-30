@@ -118,7 +118,7 @@ public class F13_Card {
         return addPath;
     }
 }
-class MyException extends Exception {   // checked
+class MyException extends Exception { 
     public MyException(String message) {
         super(message);
     }
