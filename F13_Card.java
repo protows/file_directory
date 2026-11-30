@@ -26,9 +26,9 @@ public class F13_Card {
         int playersNumber = scanner.nextInt();
         try {
         if (playersNumber <= 0) {
-            throw new ArithmeticException("Количество участников должно быть больше нуля");
+            throw new IllegalArgumentException("Количество участников должно быть больше нуля");
         }
-        } catch (ArithmeticException e) {
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             return;
         }
@@ -91,7 +91,7 @@ public class F13_Card {
          final String HOME = System.getProperty("user.home");
          String separatorSlash = FileSystems.getDefault().getSeparator();
         String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash + filename;
-        try( Writer fileWriter= new FileWriter(addPath, true)){
+        try( Writer fileWriter= new FileWriter(addPath)){
              for(String word: list){
                  fileWriter.write(word + System.lineSeparator());
              }
