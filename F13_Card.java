@@ -26,7 +26,7 @@ public class F13_Card {
         int playersNumber = scanner.nextInt();
         try {
         if (playersNumber <= 0) {
-        throw new ArithmeticException("Количество участников должно быть больше нуля");
+            throw new ArithmeticException("Количество участников должно быть больше нуля");
         }
         } catch (ArithmeticException e) {
             System.out.println(e.getMessage());
@@ -61,7 +61,7 @@ public class F13_Card {
         System.out.println("Карточки готовы!");
     }
 
-    private static List<String> readWordsFromFile(String filename2){
+    private static List<String> readWordsFromFile(String filename2)  throws MyException{
         // добавьте построчное чтение из файла с помощью BufferedReader
         // в случае ошибки выведите сообщение: "Произошла ошибка во время чтения файла."
       List<String> words2 = new ArrayList<>();
@@ -72,7 +72,7 @@ public class F13_Card {
             words2.add(data);
         }
         }catch(IOException e){
-            System.out.println("Произошла ошибка во время чтения файла." + e );
+            throw new MyException("Произошла ошибка во время чтения файла" + e);
         }
         return words2;
     }
@@ -116,5 +116,10 @@ public class F13_Card {
         String separatorSlash = FileSystems.getDefault().getSeparator();
         String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash +  fileName;
         return addPath;
+    }
+}
+class MyException extends Exception {   // checked
+    public MyException(String message) {
+        super(message);
     }
 }
