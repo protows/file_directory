@@ -71,8 +71,6 @@ public class F13_Card {
             while ((data = br.readLine()) !=null){
             words2.add(data);
         }
-             br.close();
-        reader.close();
         }catch(IOException e){
             System.out.println("Произошла ошибка во время чтения файла." + e );
         }
