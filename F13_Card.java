@@ -38,7 +38,7 @@ public class F13_Card {
         // Если слов меньше, чем участников, то выведите сообщение:
         // "Недостаточно слов в файле. Добавьте слова и обновите файл."
         // и завершите выполнение программы
-        if(countFileWords(fileName) < playersNumber){
+        if(countFileWords2(words) < playersNumber){
             System.out.println("Недостаточно слов в файле. Добавьте слова и обновите файл.");
             return;
         }
@@ -94,18 +94,23 @@ public class F13_Card {
         }
     }
     
-    public static int countFileWords(String fileName) throws IOException{
-        int count  = 0;
-        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
-        FileReader reader = new FileReader(readFileSimple(fileName));
-        BufferedReader br = new BufferedReader(reader);
-        while (br.ready()){
-            String line = br.readLine();
-            count++;
-        }
-        br.close();
-        reader.close();
-        return count;
+//    public static int countFileWords(String fileName) throws IOException{
+//        int count  = 0;
+//        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+//        FileReader reader = new FileReader(readFileSimple(fileName));
+//        BufferedReader br = new BufferedReader(reader);
+//        while (br.ready()){
+//            String line = br.readLine();
+//            count++;
+//        }
+//        br.close();
+//        reader.close();
+//        return count;
+//    }
+    
+    public static int countFileWords2( List<String> fileList) throws IOException{
+       
+           return fileList.size();
     }
     
     public static String readFileSimple(String fileName){
