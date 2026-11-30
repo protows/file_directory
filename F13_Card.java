@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class F13_Card {
-    public static void main(String[] args)  throws IOException{
+    public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
         System.out.println("Введите количество участников: ");
         int playersNumber = scanner.nextInt();
