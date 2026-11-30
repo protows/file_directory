@@ -90,7 +90,7 @@ public class F13_Card {
          final String HOME = System.getProperty("user.home");
          //String separatorSlash = FileSystems.getDefault().getSeparator();
          
-        Path addPath = Paths.get(System.getProperty("user.home"), "Videos", "testFolder", "fileRead", filename);
+        Path addPath = Paths.get(HOME, "Videos", "testFolder", "fileRead", filename);
 
         //String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash + filename;
         try( Writer fileWriter= new FileWriter(addPath.toFile(), StandardCharsets.UTF_8)){
@@ -104,7 +104,7 @@ public class F13_Card {
     
     public static String readFileSimple(String fileName){
         final String HOME = System.getProperty("user.home");
-         Path addPath2 = Paths.get(System.getProperty("user.home"), "Videos", "testFolder", "fileRead", fileName);
+         Path addPath2 = Paths.get(HOME, "Videos", "testFolder", "fileRead", fileName);
 
        // String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash +  fileName;
         return addPath2.toString();
