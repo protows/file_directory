@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class F13_Card {
     public static void main(String[] args){
@@ -87,8 +89,11 @@ public class F13_Card {
         // в случае ошибки выведите сообщение: "Произошла ошибка во время записи файла."
          final String HOME = System.getProperty("user.home");
          String separatorSlash = FileSystems.getDefault().getSeparator();
-        String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash + filename;
-        try( Writer fileWriter= new FileWriter(addPath, StandardCharsets.UTF_8)){
+         
+        Path addPath = Paths.get(System.getProperty("user.home"), "Videos", "testFolder", "fileRead", filename);
+
+        //String addPath =  HOME + separatorSlash + "Videos" + separatorSlash + "testFolder" + separatorSlash + "fileRead" + separatorSlash + filename;
+        try( Writer fileWriter= new FileWriter(addPath.toFile(), StandardCharsets.UTF_8)){
              for(String word: list){
                  fileWriter.write(word + System.lineSeparator());
              }
